@@ -1,1757 +1,992 @@
 <!DOCTYPE html>
-<!-- saved from url=(0057)file:///C:/Users/YUVA/Downloads/yuvaganesh-portfolio.html -->
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yuvaganesh K — Full Stack Developer</title>
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    <title>Yuvaganesh K — React &amp; Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Yuvaganesh K, a React-focused Full Stack Developer with 2 years and 9 months of production experience building and supporting web applications across automotive, e-commerce, finance, and e-learning domains."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com/" />
+    <meta property="og:title" content="Yuvaganesh K — React &amp; Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="React-focused Full Stack Developer (2 years, 9 months experience). Production web engineering, REST APIs, MySQL, and UI systems."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("yk-portfolio-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : prefersDark
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="./Yuvaganesh K — Full Stack Developer_files/css2"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --bg: #0b0d11;
-        --surface: #12151b;
-        --border: #1e2330;
-        --accent: #4ef0c4;
-        --accent2: #7c6bff;
-        --text: #e8eaf0;
-        --muted: #6b7490;
-        --card: #161a24;
-        --nav-bg: rgba(11, 13, 17, 0.85);
-      }
-
-      body.light {
-        --bg: #f4f5f7;
-        --surface: #eaecf0;
-        --border: #d0d4dc;
-        --accent: #0d9e7a;
-        --accent2: #5a4ccc;
-        --text: #1a1d26;
-        --muted: #6b7080;
-        --card: #ffffff;
-        --nav-bg: rgba(244, 245, 247, 0.9);
-      }
-
-      /* Theme Toggle */
-      .theme-toggle {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 50px;
-        padding: 0.35rem 0.7rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        cursor: pointer;
-        transition: all 0.3s;
-        font-size: 0.85rem;
-      }
-      .theme-toggle:hover {
-        border-color: var(--accent);
-      }
-      .theme-toggle .toggle-track {
-        width: 32px;
-        height: 18px;
-        background: var(--border);
-        border-radius: 50px;
-        position: relative;
-        transition: background 0.3s;
-      }
-      .theme-toggle .toggle-thumb {
-        width: 12px;
-        height: 12px;
-        background: var(--accent);
-        border-radius: 50%;
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        transition: transform 0.3s, background 0.3s;
-      }
-      body.light .theme-toggle .toggle-track {
-        background: var(--accent);
-      }
-      body.light .theme-toggle .toggle-thumb {
-        transform: translateX(14px);
-        background: #fff;
-      }
-      .toggle-icon {
-        font-size: 0.9rem;
-        line-height: 1;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Outfit", sans-serif;
-        font-weight: 300;
-        overflow-x: hidden;
-        cursor: auto;
-      }
-
-      /*
-        Mild protection only: discourages right-click / drag-save on images.
-        Anyone can still use DevTools, Network tab, or view source — that is
-        impossible to prevent for a normal public website.
-      */
-      img {
-        -webkit-user-drag: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-      }
-
-      /* Scrollbar */
-      ::-webkit-scrollbar {
-        width: 4px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--bg);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--accent);
-        border-radius: 2px;
-      }
-
-      /* NAV */
-      nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        z-index: 100;
-        padding: 1.4rem 4rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: var(--nav-bg);
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-logo {
-        font-family: "DM Mono", monospace;
-        font-size: 0.85rem;
-        color: var(--accent);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-      }
-      .nav-links {
-        display: flex;
-        gap: 2.5rem;
-        list-style: none;
-      }
-      .nav-links a {
-        font-family: "DM Mono", monospace;
-        font-size: 0.78rem;
-        color: var(--muted);
-        text-decoration: none;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        transition: color 0.3s;
-        position: relative;
-      }
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: var(--accent);
-        transition: width 0.3s;
-      }
-      .nav-links a:hover {
-        color: var(--accent);
-      }
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-      .mobile-menu-btn {
-        display: none;
-        background: var(--card);
-        border: 1px solid var(--border);
-        color: var(--text);
-        border-radius: 8px;
-        width: 38px;
-        height: 38px;
-        cursor: pointer;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        line-height: 1;
-      }
-      .mobile-menu-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-
-      /* HERO */
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        padding: 8rem 4rem 4rem;
-        overflow: hidden;
-      }
-
-      /* Animated grid bg */
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image: linear-gradient(var(--border) 1px, transparent 1px),
-          linear-gradient(90deg, var(--border) 1px, transparent 1px);
-        background-size: 60px 60px;
-        opacity: 0.4;
-        animation: gridFloat 20s linear infinite;
-      }
-      @keyframes gridFloat {
-        0% {
-          transform: translateY(0);
-        }
-        100% {
-          transform: translateY(60px);
-        }
-      }
-
-      /* Glowing orbs */
-      .orb {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(80px);
-        pointer-events: none;
-        opacity: 0.25;
-      }
-      .orb-1 {
-        width: 500px;
-        height: 500px;
-        background: var(--accent2);
-        top: -100px;
-        right: -100px;
-        animation: orbFloat1 12s ease-in-out infinite;
-      }
-      .orb-2 {
-        width: 350px;
-        height: 350px;
-        background: var(--accent);
-        bottom: -50px;
-        left: 100px;
-        animation: orbFloat2 15s ease-in-out infinite;
-      }
-      @keyframes orbFloat1 {
-        0%,
-        100% {
-          transform: translate(0, 0);
-        }
-        50% {
-          transform: translate(-40px, 40px);
-        }
-      }
-      @keyframes orbFloat2 {
-        0%,
-        100% {
-          transform: translate(0, 0);
-        }
-        50% {
-          transform: translate(30px, -30px);
-        }
-      }
-
-      .hero-inner {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: 6rem;
-        max-width: 1200px;
-        width: 100%;
-      }
-
-      .hero-tag {
-        font-family: "DM Mono", monospace;
-        font-size: 0.78rem;
-        color: var(--accent);
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        margin-bottom: 1.4rem;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.2s ease forwards;
-      }
-
-      .hero-name {
-        font-family: "DM Serif Display", serif;
-        font-size: clamp(3.2rem, 6vw, 5.5rem);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.4s ease forwards;
-      }
-      .hero-name em {
-        font-style: italic;
-        color: var(--accent);
-      }
-
-      .hero-subtitle {
-        font-size: 1.1rem;
-        color: var(--muted);
-        margin-top: 1.2rem;
-        max-width: 480px;
-        line-height: 1.7;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.6s ease forwards;
-      }
-
-      .hero-cta {
-        display: flex;
-        gap: 1rem;
-        margin-top: 2.4rem;
-        opacity: 0;
-        animation: fadeUp 0.8s 0.8s ease forwards;
-      }
-
-      .btn {
-        padding: 0.75rem 1.8rem;
-        font-family: "DM Mono", monospace;
-        font-size: 0.78rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        border-radius: 6px;
-        text-decoration: none;
-        transition: all 0.3s;
-        cursor: pointer;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: var(--bg);
-        font-weight: 500;
-        border: 1px solid var(--accent);
-      }
-      .btn-primary:hover {
-        background: transparent;
-        color: var(--accent);
-        transform: translateY(-2px);
-        box-shadow: 0 0 30px rgba(78, 240, 196, 0.25);
-      }
-      .btn-ghost {
-        background: transparent;
-        color: var(--text);
-        border: 1px solid var(--border);
-      }
-      .btn-ghost:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        transform: translateY(-2px);
-      }
-
-      /* Avatar */
-      .avatar-wrap {
-        position: relative;
-        width: 320px;
-        height: 320px;
-        opacity: 0;
-        animation: fadeIn 1s 1s ease forwards;
-        flex-shrink: 0;
-      }
-      .avatar-ring {
-        position: absolute;
-        inset: -12px;
-        border-radius: 50%;
-        border: 1px solid var(--border);
-        animation: spin 20s linear infinite;
-      }
-      .avatar-ring::before {
-        content: "";
-        position: absolute;
-        top: -2px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 6px;
-        height: 6px;
-        background: var(--accent);
-        border-radius: 50%;
-        box-shadow: 0 0 10px var(--accent);
-      }
-      @keyframes spin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      .avatar-img {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: contain;
-        /* background: #ffffff; */
-        border: 2px solid var(--border);
-        overflow: hidden;
-        position: relative;
-      }
-      .avatar-initials {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--surface), var(--card));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "DM Serif Display", serif;
-        font-size: 5rem;
-        color: var(--accent);
-        border: 2px solid var(--border);
-        position: relative;
-        overflow: hidden;
-      }
-      .avatar-initials::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          135deg,
-          rgba(78, 240, 196, 0.08),
-          rgba(124, 107, 255, 0.08)
-        );
-      }
-
-      .status-badge {
-        position: absolute;
-        bottom: 16px;
-        right: 0px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 0.4rem 0.9rem;
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        white-space: nowrap;
-      }
-      .status-dot {
-        width: 6px;
-        height: 6px;
-        background: var(--accent);
-        border-radius: 50%;
-        animation: pulse 2s infinite;
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.5;
-          transform: scale(1.5);
-        }
-      }
-
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: scale(0.92);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      /* SECTIONS */
-      section {
-        padding: 6rem 4rem;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .section-label {
-        font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 0.8rem;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-      .section-label::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(to right, var(--border), transparent);
-        max-width: 200px;
-      }
-
-      .section-title {
-        font-family: "DM Serif Display", serif;
-        font-size: clamp(2rem, 4vw, 3rem);
-        line-height: 1.1;
-        margin-bottom: 3rem;
-        letter-spacing: -0.02em;
-      }
-
-      /* SKILLS */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .skill-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.8rem;
-        transition: all 0.4s;
-        position: relative;
-        overflow: hidden;
-      }
-      .skill-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(to right, var(--accent), var(--accent2));
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.4s;
-      }
-      .skill-card:hover {
-        border-color: rgba(78, 240, 196, 0.3);
-        transform: translateY(-4px);
-      }
-      .skill-card:hover::before {
-        transform: scaleX(1);
-      }
-
-      .skill-category {
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        color: var(--accent);
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        margin-bottom: 1rem;
-      }
-
-      .skill-icon {
-        font-size: 1.8rem;
-        margin-bottom: 0.8rem;
-        display: block;
-      }
-
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 1rem;
-      }
-      .skill-tag {
-        background: rgba(78, 240, 196, 0.08);
-        border: 1px solid rgba(78, 240, 196, 0.2);
-        color: var(--accent);
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        padding: 0.3rem 0.7rem;
-        border-radius: 4px;
-        letter-spacing: 0.05em;
-      }
-      .skill-tag.purple {
-        background: rgba(124, 107, 255, 0.08);
-        border-color: rgba(124, 107, 255, 0.2);
-        color: var(--accent2);
-      }
-      .skill-tag.neutral {
-        background: rgba(107, 112, 128, 0.08);
-        border-color: var(--border);
-        color: var(--muted);
-      }
-
-      /* EXPERIENCE */
-      .timeline {
-        position: relative;
-        padding-left: 2.5rem;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 8px;
-        bottom: 0;
-        width: 1px;
-        background: linear-gradient(to bottom, var(--accent), transparent);
-      }
-
-      .timeline-item {
-        position: relative;
-        margin-bottom: 3.5rem;
-        opacity: 0;
-        transform: translateX(-20px);
-        transition: all 0.5s ease;
-      }
-      .timeline-item.visible {
-        opacity: 1;
-        transform: translateX(0);
-      }
-      .timeline-dot {
-        position: absolute;
-        left: -2.85rem;
-        top: 6px;
-        width: 10px;
-        height: 10px;
-        background: var(--accent);
-        border-radius: 50%;
-        box-shadow: 0 0 12px var(--accent);
-      }
-
-      .timeline-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 0.4rem;
-      }
-      .timeline-role {
-        font-family: "DM Serif Display", serif;
-        font-size: 1.3rem;
-        color: var(--text);
-      }
-      .timeline-period {
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        color: var(--accent);
-        letter-spacing: 0.1em;
-        background: rgba(78, 240, 196, 0.08);
-        border: 1px solid rgba(78, 240, 196, 0.2);
-        padding: 0.3rem 0.8rem;
-        border-radius: 4px;
-        white-space: nowrap;
-      }
-      .timeline-company {
-        font-size: 0.9rem;
-        color: var(--muted);
-        margin-bottom: 1rem;
-        font-family: "DM Mono", monospace;
-        font-size: 0.78rem;
-        letter-spacing: 0.05em;
-      }
-
-      .timeline-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-      .timeline-list li {
-        font-size: 0.93rem;
-        color: var(--muted);
-        line-height: 1.6;
-        padding-left: 1.2rem;
-        position: relative;
-      }
-      .timeline-list li::before {
-        content: "→";
-        position: absolute;
-        left: 0;
-        color: var(--accent);
-        font-family: "DM Mono", monospace;
-        font-size: 0.85rem;
-      }
-
-      .project-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        margin-top: 0.8rem;
-        font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        color: var(--accent2);
-        text-decoration: none;
-        letter-spacing: 0.05em;
-        transition: color 0.3s;
-      }
-      .project-link:hover {
-        color: var(--accent);
-      }
-
-      /* FILTER TABS */
-      .filter-tabs {
-        display: flex;
-        gap: 0.6rem;
-        margin-bottom: 2.5rem;
-        flex-wrap: wrap;
-      }
-      .filter-btn {
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        padding: 0.45rem 1.1rem;
-        border-radius: 4px;
-        border: 1px solid var(--border);
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-        transition: all 0.3s;
-      }
-      .filter-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .filter-btn.active {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--bg);
-        font-weight: 500;
-      }
-
-      /* PROJECTS */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-      }
-      @media (max-width: 1100px) {
-        .projects-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      .project-card.hidden {
-        display: none;
-      }
-
-      .project-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 2rem;
-        transition: all 0.4s;
-        position: relative;
-        overflow: hidden;
-      }
-      .project-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          135deg,
-          rgba(78, 240, 196, 0.03),
-          transparent
-        );
-        opacity: 0;
-        transition: opacity 0.4s;
-        pointer-events: none;
-      }
-      .project-card:hover {
-        border-color: rgba(78, 240, 196, 0.25);
-        transform: translateY(-6px);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-      }
-      .project-card:hover::after {
-        opacity: 1;
-      }
-
-      .project-number {
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        color: var(--accent);
-        letter-spacing: 0.2em;
-        margin-bottom: 0.8rem;
-      }
-      .project-title {
-        font-family: "DM Serif Display", serif;
-        font-size: 1.5rem;
-        margin-bottom: 0.6rem;
-      }
-      .project-desc {
-        font-size: 0.9rem;
-        color: var(--muted);
-        line-height: 1.65;
-        margin-bottom: 1.4rem;
-      }
-      .project-stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 1.2rem;
-      }
-
-      .project-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 1.2rem;
-        border-top: 1px solid var(--border);
-      }
-      .project-status {
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        letter-spacing: 0.1em;
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-      }
-
-      /* ABOUT */
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: start;
-      }
-      .about-text p {
-        font-size: 1rem;
-        color: var(--muted);
-        line-height: 1.8;
-        margin-bottom: 1.2rem;
-      }
-
-      .stats-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-      }
-      .stat-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 1.4rem;
-        text-align: center;
-        transition: border-color 0.3s;
-      }
-      .stat-card:hover {
-        border-color: rgba(78, 240, 196, 0.3);
-      }
-      .stat-number {
-        font-family: "DM Serif Display", serif;
-        font-size: 2.2rem;
-        color: var(--accent);
-        display: block;
-      }
-      .stat-label {
-        font-size: 0.8rem;
-        color: var(--muted);
-        font-family: "DM Mono", monospace;
-        letter-spacing: 0.08em;
-      }
-
-      .edu-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 1.4rem 1.6rem;
-        margin-bottom: 1rem;
-        transition: border-color 0.3s;
-      }
-      .edu-card:hover {
-        border-color: rgba(78, 240, 196, 0.25);
-      }
-      .edu-degree {
-        font-family: "DM Serif Display", serif;
-        font-size: 1rem;
-        margin-bottom: 0.3rem;
-      }
-      .edu-meta {
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        color: var(--muted);
-        letter-spacing: 0.05em;
-      }
-
-      /* CONTACT */
-      .contact-section {
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        text-align: center;
-      }
-      .contact-section .section-title {
-        margin-bottom: 1rem;
-      }
-      .contact-subtitle {
-        color: var(--muted);
-        font-size: 1rem;
-        margin-bottom: 2.5rem;
-      }
-
-      .contact-cards {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-      }
-      .contact-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 1rem 1.5rem;
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        text-decoration: none;
-        color: var(--text);
-        transition: all 0.3s;
-        font-family: "DM Mono", monospace;
-        font-size: 0.8rem;
-      }
-      .contact-card:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px rgba(78, 240, 196, 0.1);
-      }
-      .contact-icon {
-        font-size: 1.1rem;
-      }
-
-      /* FOOTER */
-      footer {
-        text-align: center;
-        padding: 2rem;
-        border-top: 1px solid var(--border);
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        color: var(--muted);
-        letter-spacing: 0.08em;
-      }
-
-      /* SCROLL REVEAL */
-      .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: all 0.4s ease;
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* RESPONSIVE */
-      @media (max-width: 768px) {
-        nav {
-          padding: 1.2rem 1.5rem;
-          position: fixed;
-        }
-        .nav-links {
-          display: none;
-          position: absolute;
-          top: calc(100% + 10px);
-          left: 1.5rem;
-          right: 1.5rem;
-          background: var(--card);
-          border: 1px solid var(--border);
-          border-radius: 10px;
-          padding: 0.8rem 1rem;
-          flex-direction: column;
-          margin-left: 30%;
-          gap: 0.8rem;
-          z-index: 120;
-        }
-        .nav-links.mobile-open {
-          display: flex;
-        }
-        .mobile-menu-btn {
-          display: inline-flex;
-        }
-        .hero {
-          padding: 6rem 1.5rem 3rem;
-        }
-        .hero-inner {
-          grid-template-columns: 1fr;
-          text-align: center;
-          gap: 3rem;
-        }
-        .avatar-wrap {
-          margin: 0 auto;
-        }
-        .hero-cta {
-          justify-content: center;
-        }
-        section {
-          padding: 4rem 1.5rem;
-        }
-        .about-grid {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-        .projects-grid {
-          grid-template-columns: 1fr !important;
-        }
-        .skills-grid {
-          grid-template-columns: 1fr;
-        }
-        .contact-section {
-          padding: 4rem 1.5rem;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- NAV -->
-    <nav>
-      <div class="nav-logo">YK.dev</div>
-      <ul class="nav-links">
-        <li>
-          <a href="#about">About</a>
-        </li>
-        <li>
-          <a href="#skills">Skills</a>
-        </li>
-        <li>
-          <a href="#experience">Experience</a>
-        </li>
-        <li>
-          <a href="#projects">Projects</a>
-        </li>
-        <li>
-          <a href="#contact">Contact</a>
-        </li>
-      </ul>
-      <button
-        class="mobile-menu-btn"
-        id="mobileMenuBtn"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
-        <span class="toggle-icon" id="toggleIcon">🌙</span>
-        <div class="toggle-track"><div class="toggle-thumb"></div></div>
-      </button>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="hero-inner">
-        <div class="hero-content">
-          <p class="hero-tag">// Full Stack Developer</p>
-          <h1 class="hero-name">Yuva<em>ganesh</em><br />K.</h1>
-          <p class="hero-subtitle">
-            Crafting performant, elegant web experiences end-to-end — from
-            pixel-perfect UIs to robust server-side systems. Based in Tamil
-            Nadu, India.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">View Work</a>
-            <a
-              href="./Files/Yuvaganesh_Resume_.pdf"
-              download=""
-              target="_blank"
-              class="btn btn-ghost"
-              >⬇ Download Resume</a
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Yuvaganesh K Home">
+          <span class="brand-mark" aria-hidden="true">YK</span>
+          <span>Yuvaganesh K</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#background">Background</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Switch to dark mode"
+          >
+            <svg
+              id="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-          </div>
-        </div>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              id="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              style="display: none"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
 
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div>
-          <img src="./Files/image.png" alt="Yuvaganesh K" class="avatar-img" />
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            Open to work
-          </div>
+          <a
+            href="./Files/Yuvaganesh_Resume_.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-resume-btn"
+          >
+            Resume
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Toggle navigation menu"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-label">02 / Skills</div>
-      <h2 class="section-title reveal visible">Technical Arsenal</h2>
-      <div class="skills-grid">
-        <div class="skill-card reveal visible" style="transition-delay: 0s">
-          <span class="skill-icon">🎨</span>
-          <div class="skill-category">Frontend</div>
-          <div class="skill-tags">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag">Bootstrap</span>
-            <span class="skill-tag">Material UI</span>
-          </div>
-        </div>
-        <div class="skill-card reveal visible" style="transition-delay: 0.08s">
-          <span class="skill-icon">⚙️</span>
-          <div class="skill-category">Backend</div>
-          <div class="skill-tags">
-            <span class="skill-tag purple">Node.js</span>
-            <span class="skill-tag purple">Express.js</span>
-            <span class="skill-tag purple">Python</span>
-            <span class="skill-tag purple">Flask</span>
-          </div>
-        </div>
-        <div class="skill-card reveal visible" style="transition-delay: 0.16s">
-          <span class="skill-icon">🗄️</span>
-          <div class="skill-category">Database &amp; Tools</div>
-          <div class="skill-tags">
-            <span class="skill-tag neutral">MySQL</span>
-            <span class="skill-tag neutral">MongoDB</span>
-            <span class="skill-tag neutral">Git</span>
-            <span class="skill-tag neutral">REST APIs</span>
-            <span class="skill-tag neutral">CRUD</span>
-          </div>
-        </div>
-        <div class="skill-card reveal visible" style="transition-delay: 0.24s">
-          <span class="skill-icon">
-            <i class="bi bi-laptop"></i>
-          </span>
-          <div class="skill-category">Vibe Coding</div>
-          <div class="skill-tags">
-            <span class="skill-tag"
-              >VS-code integreted with chatgpt/gemini</span
-            >
-            <span class="skill-tag">Cursor AI</span>
-            <span class="skill-tag neutral">Anti Gravity AI</span>
-
-            <span class="skill-tag purple">Claude AI</span>
-          </div>
-        </div>
-        <div class="skill-card reveal visible" style="transition-delay: 0.24s">
-          <span class="skill-icon">✦</span>
-          <div class="skill-category">Practices</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Responsive Design</span>
-            <span class="skill-tag">UI/UX Design</span>
-            <span class="skill-tag purple">Dark/Light Mode</span>
-            <span class="skill-tag neutral">Client Management</span>
-          </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <div class="container">
+          <ul class="mobile-drawer-list">
+            <li><a href="#work">Selected Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Technical Skills</a></li>
+            <li><a href="#background">Education &amp; Background</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+              <a
+                href="./Files/Yuvaganesh_Resume_.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Download Resume (PDF) ↗</a
+              >
+            </li>
+          </ul>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- EXPERIENCE -->
-    <section
-      id="experience"
-      style="background: var(--surface); max-width: 100%; padding: 6rem 0"
-    >
-      <div style="max-width: 1200px; margin: 0 auto; padding: 0 4rem">
-        <div class="section-label">03 / Experience</div>
-        <h2 class="section-title reveal visible">Where I've Worked</h2>
-        <div class="timeline">
-          <div class="timeline-item visible">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Associate Full Stack Developer</div>
-              <div class="timeline-period">Dec 2023 — Feb 2026</div>
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              <span>React Developer · Application Development &amp; Support</span>
             </div>
-            <div class="timeline-company">
-              Consortia 22 · Chennai, Tamil Nadu
+
+            <h1 class="hero-title">Yuvaganesh K</h1>
+            <p class="hero-subtitle">
+              Full Stack Developer building and supporting production React web
+              applications.
+            </p>
+
+            <p class="hero-summary">
+              React-focused Full Stack Developer with 2 years and 9 months of
+              experience across automotive, e-commerce, finance, and e-learning
+              domains. Hands-on with React.js, JavaScript (ES6+), Material UI,
+              REST API integration, Node.js, MySQL, and production defect
+              resolution.
+            </p>
+
+            <div class="hero-meta-strip">
+              <span><strong>Tenure:</strong> Dec 2023 – Aug 2026 (2y 9m)</span>
+              <span><strong>Location:</strong> Vellore, TN</span>
+              <span><strong>Status:</strong> Open to full-time roles</span>
             </div>
-            <ul class="timeline-list">
-              <li>
-                Maintained and optimized 6+ production-grade web applications,
-                ensuring high performance, responsiveness, and cross-device
-                compatibility.
-              </li>
-              <li>
-                Developed fully responsive static and dynamic websites from
-                scratch using HTML, CSS, JavaScript, and React.
-              </li>
-              <li>
-                Contributed to an end-to-end car marketplace platform, enabling
-                users to buy and sell vehicles with streamlined workflows and
-                improved UI performance.
-              </li>
-              <li>
-                Built and enhanced an internal vehicle management system to
-                track incoming cars, repair processes, and sales lifecycle,
-                improving operational visibility.
-              </li>
-              <li>
-                Worked on a course management platform to assign courses,
-                conduct exams, and track user progress, including location-based
-                login tracking.
-              </li>
-              <li>
-                Diagnosed and resolved critical bugs in a large-scale learning
-                platform, significantly improving stability and user experience.
-              </li>
-              <li>
-                Developed a form and resume submission system using HTML, CSS,
-                and JavaScript for the frontend, with Python-based backend
-                services managed via PM2 for handling requests and process
-                management.
-              </li>
-              <li>
-                Integrated backend services using Node.js (Express) and MySQL
-                for data management and API development.
-              </li>
-              <li>
-                Redesigned UI/UX with Dark Mode & Light Mode support, enhancing
-                usability and accessibility.
-              </li>
-              <li>
-                Collaborated with clients to translate business requirements
-                into scalable and efficient technical solutions.
-              </li>
-            </ul>
+
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-primary">View Selected Work</a>
+              <a
+                href="./Files/Yuvaganesh_Resume_.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                Resume PDF
+              </a>
+              <a
+                href="https://github.com/YuvaGaneshK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/yuva-ganesh-k-b44946267/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
           </div>
 
-          <div class="timeline-item visible">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Freelance Full Stack Developer</div>
-              <div class="timeline-period">Feb 2025 — Oct 2025</div>
+          <aside class="hero-portrait-card" aria-label="Portrait">
+            <div class="portrait-stage">
+              <img
+                src="./Files/image.png"
+                alt="Yuvaganesh K"
+                width="680"
+                height="780"
+                loading="eager"
+              />
             </div>
-            <div class="timeline-company">Self-employed · Remote</div>
-            <ul class="timeline-list">
-              <li>
-                Developing a fully responsive e-commerce platform for Lakshmi
-                Masala using React.js, Node.js &amp; MySQL — currently in
-                production.
-              </li>
-              <li>
-                Built modular UI components with React and server-side endpoints
-                with Node.js/Express.js for seamless client-server
-                communication.
-              </li>
-              <li>
-                Implemented shopping cart, product categories, and user-friendly
-                checkout flows.
-              </li>
-              <li>
-                Designed mobile-first UI using Bootstrap and Material UI
-                components.
-              </li>
-              <li>
-                Architected a structured MySQL database to handle product info,
-                orders, and user data efficiently.
-              </li>
-            </ul>
-            <a href="javascript:void(0)" class="project-link"
-              >↗ lakshmibrandmasala.com</a
-            >
+            <div class="portrait-caption">
+              <span><strong>Yuvaganesh K</strong></span>
+              <span>Vellore · Tamil Nadu</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Fact Ledger -->
+      <section class="ledger-section" aria-label="Experience summary">
+        <div class="container">
+          <div class="ledger-grid">
+            <div class="ledger-item">
+              <div class="ledger-value">2 yrs 9 mos</div>
+              <p class="ledger-label">
+                Full-time production engineering &amp; support experience
+              </p>
+            </div>
+            <div class="ledger-item">
+              <div class="ledger-value">6+ Sites</div>
+              <p class="ledger-label">
+                Live production websites maintained, fixed, and deployed
+              </p>
+            </div>
+            <div class="ledger-item">
+              <div class="ledger-value">4 Domains</div>
+              <p class="ledger-label">
+                Automotive, E-Commerce, Finance, and E-Learning systems
+              </p>
+            </div>
+            <div class="ledger-item">
+              <div class="ledger-value">Aug 2026</div>
+              <p class="ledger-label">
+                Relieved from Consortia 22; available immediately
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-label">04 / Projects</div>
-      <h2 class="section-title reveal visible">
-        Work I've Built &amp; Maintained
-      </h2>
-
-      <!-- Filter Tabs -->
-      <div class="filter-tabs reveal visible">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="freelance">Freelance</button>
-        <button class="filter-btn" data-filter="maintained">Maintained</button>
-      </div>
-
-      <div class="projects-grid" id="projects-grid">
-        <div
-          class="project-card reveal visible"
-          data-category="maintained"
-          style="transition-delay: 0.4s"
-        >
-          <div class="project-number">01 / Maintained</div>
-          <div class="project-title">Steer Auto</div>
-          <p class="project-desc">
-            Car sales and financial services platform — maintained and optimized
-            the frontend UI, ensuring seamless performance, responsive layouts,
-            and consistent cross-device experience.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag purple">Node.js</span>
-            <span class="skill-tag neutral">MySQL</span>
-            <span class="skill-tag">Responsive Design</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Consortia 22
+      <!-- Selected Work -->
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">01 / Selected Work</span>
+              <h2 class="section-title">Production Systems &amp; Projects</h2>
+              <p class="section-lead">
+                Live client platforms maintained in production, independent
+                full-stack architectures, and workflow automations.
+              </p>
             </div>
-            <a
-              href="https://www.steerauto.com/"
-              target="_blank"
-              class="project-link"
-              >View Site ↗</a
-            >
-          </div>
-        </div>
 
-        <div
-          class="project-card reveal visible"
-          data-category="maintained"
-          style="transition-delay: 0.48s"
-        >
-          <div class="project-number">02 / Maintained</div>
-          <div class="project-title">Steer App</div>
-          <p class="project-desc">
-            Car sales and financial services web app — contributed to UI
-            maintenance, performance improvements, and feature updates across
-            the full React frontend stack.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag purple">Node.js</span>
-            <span class="skill-tag neutral">MySQL</span>
-            <span class="skill-tag">UI/UX</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Consortia 22
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+              <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All (9)
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="production"
+                aria-pressed="false"
+              >
+                Production (3)
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="independent"
+                aria-pressed="false"
+              >
+                Independent (2)
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="other"
+                aria-pressed="false"
+              >
+                Client &amp; Tools (4)
+              </button>
             </div>
-            <a
-              href="https://steerapp.difuza.com"
-              target="_blank"
-              class="project-link"
-              >View Site ↗</a
-            >
           </div>
-        </div>
 
-        <div
-          class="project-card reveal visible"
-          data-category="maintained"
-          style="transition-delay: 0.56s"
-        >
-          <div class="project-number">03 / Maintained</div>
-          <div class="project-title">SWTN</div>
-          <p class="project-desc">
-            Maintained and updated the SWTN website — handled ongoing
-            enhancements, bug fixes, and responsive design improvements to keep
-            the platform running optimally across all devices.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag neutral">Responsive Design</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Consortia 22
-            </div>
-            <a href="https://www.swtn.org/" target="_blank" class="project-link"
-              >View Site ↗</a
+          <div class="projects-stack" id="primary-projects-grid">
+            <!-- 01 Steer Auto -->
+            <article
+              class="project-card project-card--wide reveal"
+              data-category="production"
             >
-          </div>
-        </div>
+              <div>
+                <div class="project-top">
+                  <span class="project-index">01 / KEY PRODUCTION</span>
+                  <span class="project-kind">Automotive Marketplace</span>
+                </div>
+                <h3 class="project-title">Steer Auto</h3>
+                <p class="project-domain">
+                  Production Car Marketplace &amp; Customer Browsing Experience
+                </p>
+                <p class="project-desc">
+                  Contributed to a live production vehicle marketplace by
+                  improving reusable responsive interfaces, vehicle listing and
+                  detail screens, API-connected data presentation, and
+                  cross-device reliability.
+                </p>
+                <div class="project-footer">
+                  <div class="stack-list">
+                    <span class="stack-tag">React.js</span>
+                    <span class="stack-tag">JavaScript (ES6+)</span>
+                    <span class="stack-tag">Material UI</span>
+                    <span class="stack-tag">REST APIs</span>
+                    <span class="stack-tag">Responsive UI</span>
+                  </div>
+                  <a
+                    href="https://www.steerauto.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link"
+                  >
+                    steerauto.com ↗
+                  </a>
+                </div>
+              </div>
 
-        <div
-          class="project-card reveal visible"
-          data-category="maintained"
-          style="transition-delay: 0.64s"
-        >
-          <div class="project-number">04 / Maintained</div>
-          <div class="project-title">TTSrinath</div>
-          <p class="project-desc">
-            Professional services website — built and maintained using vanilla
-            web technologies with a clean layout, contact forms, and optimized
-            performance for business visibility.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag neutral">Performance</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Consortia 22
-            </div>
-            <a
-              href="https://www.ttsrinath.com/"
-              target="_blank"
-              class="project-link"
-              >View Site ↗</a
-            >
-          </div>
-        </div>
+              <ul class="project-highlights">
+                <li>
+                  Refined vehicle listing cards, detail view layouts, and
+                  filterable data flows connected to backend REST endpoints.
+                </li>
+                <li>
+                  Built reusable responsive UI components with Material UI to
+                  keep desktop and mobile behavior consistent.
+                </li>
+                <li>
+                  Handled ongoing production bug investigation, cross-browser
+                  verification, and release support.
+                </li>
+              </ul>
+            </article>
 
-        <div
-          class="project-card reveal visible"
-          data-category="maintained"
-          style="transition-delay: 0.72s"
-        >
-          <div class="project-number">05 / Built</div>
-          <div class="project-title">KUN Capital</div>
-          <p class="project-desc">
-            Financial services website with integrated backend logic using
-            Python to handle resume submissions via the Careers page and process
-            contact form requests end-to-end.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag purple">Python</span>
-            <span class="skill-tag neutral">Process Manager</span>
-            <span class="skill-tag">REST APIs</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Consortia 22
-            </div>
-            <a
-              href="http://kuncapital.com/"
-              target="_blank"
-              class="project-link"
-              >View Site ↗</a
-            >
-          </div>
-        </div>
+            <!-- 02 Steer App -->
+            <article class="project-card reveal" data-category="production">
+              <div>
+                <div class="project-top">
+                  <span class="project-index">02 / KEY PRODUCTION</span>
+                  <span class="project-kind">Internal Operations</span>
+                </div>
+                <h3 class="project-title">Steer App</h3>
+                <p class="project-domain">Vehicle Operations Management</p>
+                <p class="project-desc">
+                  Developed and enhanced an internal vehicle-management system
+                  covering vehicle intake, repair workflows, operational status
+                  updates, and sales-lifecycle visibility for day-to-day teams.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="stack-list">
+                  <span class="stack-tag">React.js</span>
+                  <span class="stack-tag">Node.js</span>
+                  <span class="stack-tag">MySQL</span>
+                  <span class="stack-tag">REST APIs</span>
+                </div>
+                <a
+                  href="https://steerapp.difuza.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-ext-link"
+                >
+                  steerapp.difuza.com ↗
+                </a>
+              </div>
+            </article>
 
-        <div
-          class="project-card reveal visible"
-          data-category="freelance"
-          style="transition-delay: 0.32s"
-        >
-          <div class="project-number">06 / Maintained</div>
-          <div class="project-title">E-learning</div>
-          <p class="project-desc">
-            A fully responsive e-learning platform for managing the
-            employees/students courses and their exam results , which is
-            responcive for large and a mobile-first design.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag purple">Node.js</span>
-            <span class="skill-tag purple">Express.js</span>
-            <span class="skill-tag neutral">MySQL</span>
-            <span class="skill-tag">Bootstrap</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Consortia 22
-            </div>
-            <a
-              href="https://elearning.difuza.com/"
-              target="_blank"
-              class="project-link"
-              >View Site ↗</a
-            >
-          </div>
-        </div>
+            <!-- 03 E-Learning -->
+            <article class="project-card reveal" data-category="production">
+              <div>
+                <div class="project-top">
+                  <span class="project-index">03 / KEY PRODUCTION</span>
+                  <span class="project-kind">EdTech Platform</span>
+                </div>
+                <h3 class="project-title">
+                  E-Learning &amp; Assessment Platform
+                </h3>
+                <p class="project-domain">
+                  Course, Exam &amp; Progress Management
+                </p>
+                <p class="project-desc">
+                  Built and maintained course assignment, exam management,
+                  student progress tracking, and location-based login workflows.
+                  Investigated critical production defects and improved overall
+                  platform stability.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="stack-list">
+                  <span class="stack-tag">React.js</span>
+                  <span class="stack-tag">Node.js</span>
+                  <span class="stack-tag">Express.js</span>
+                  <span class="stack-tag">MySQL</span>
+                  <span class="stack-tag">Bootstrap</span>
+                </div>
+                <a
+                  href="https://elearning.difuza.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-ext-link"
+                >
+                  elearning.difuza.com ↗
+                </a>
+              </div>
+            </article>
 
-        <div
-          class="project-card reveal visible"
-          data-category="freelance"
-          style="transition-delay: 0.32s"
-        >
-          <div class="project-number">06 / Freelance</div>
-          <div class="project-title">Lakshmi Brand Masala</div>
-          <p class="project-desc">
-            A fully responsive e-commerce platform for a traditional masala
-            brand — featuring product catalog, shopping cart, user-friendly
-            checkout, and a mobile-first design.
-          </p>
-          <div class="project-stack">
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag purple">Node.js</span>
-            <span class="skill-tag purple">Express.js</span>
-            <span class="skill-tag neutral">MySQL</span>
-            <span class="skill-tag">Bootstrap</span>
-            <span class="skill-tag">Material UI</span>
-          </div>
-          <div class="project-footer">
-            <div class="project-status">
-              <span class="status-dot"></span>Live · Freelance
-            </div>
-            <a
-              href="https://www.lakshmibrandmasala.com/"
-              target="_blank"
-              class="project-link"
-              >View Site ↗</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
+            <!-- 04 Enterprise CRM -->
+            <article class="project-card reveal" data-category="independent">
+              <div>
+                <div class="project-top">
+                  <span class="project-index">04 / INDEPENDENT SYSTEM</span>
+                  <span class="project-kind">Full-Stack Architecture</span>
+                </div>
+                <h3 class="project-title">
+                  Enterprise CRM &amp; Project Management System
+                </h3>
+                <p class="project-domain">
+                  RBAC, Modular APIs &amp; Relational Workflows
+                </p>
+                <p class="project-desc">
+                  End-to-end system covering JWT authentication, role-based
+                  access control, employee and client management, project and
+                  task assignment, status tracking, searchable records, and
+                  dashboard reporting with validated CRUD workflows.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="stack-list">
+                  <span class="stack-tag">React.js</span>
+                  <span class="stack-tag">Node.js</span>
+                  <span class="stack-tag">Express.js</span>
+                  <span class="stack-tag">MySQL</span>
+                  <span class="stack-tag">JWT</span>
+                  <span class="stack-tag">REST APIs</span>
+                </div>
+              </div>
+            </article>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="section-label">05 / About</div>
-      <h2 class="section-title reveal">The Person Behind the Code</h2>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            I'm a Full Stack Developer from Vellore, Tamil Nadu, with 2.3 years
-            of hands-on experience building and maintaining production-grade web
-            applications. My journey into tech is unconventional — I hold a
-            Bachelor's degree in Defence &amp; Strategic Studies — which gives
-            me a disciplined, analytical mindset that I apply to every
-            engineering challenge.
-          </p>
-          <p>
-            I love working across the full spectrum: designing intuitive
-            interfaces, writing clean backend logic, and architecting data
-            models that scale. I'm deeply passionate about open-source, UI/UX
-            design, and the ever-evolving landscape of web development.
-          </p>
-          <p>
-            When I'm not coding, I'm exploring new frontend trends, contributing
-            to open-source, or taking on freelance projects that challenge me to
-            grow.
-          </p>
-          <div style="margin-top: 2rem">
-            <div class="edu-card">
-              <div class="edu-degree">B.A. Defence &amp; Strategic Studies</div>
-              <div class="edu-meta">
-                Voorhees College, Vellore · 2023 · 7.2 CGPA
+            <!-- 05 Real-Time Order & Inventory -->
+            <article class="project-card reveal" data-category="independent">
+              <div>
+                <div class="project-top">
+                  <span class="project-index">05 / INDEPENDENT SYSTEM</span>
+                  <span class="project-kind">Real-Time Event System</span>
+                </div>
+                <h3 class="project-title">
+                  Real-Time Order &amp; Inventory Management System
+                </h3>
+                <p class="project-domain">
+                  Transactional Stock &amp; Synchronized Dashboard State
+                </p>
+                <p class="project-desc">
+                  Full-stack inventory platform covering product and stock
+                  management, order processing, inventory adjustments, low-stock
+                  alerts, and live dashboard updates using WebSockets and
+                  transactional MySQL updates.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="stack-list">
+                  <span class="stack-tag">React.js</span>
+                  <span class="stack-tag">Node.js</span>
+                  <span class="stack-tag">Express.js</span>
+                  <span class="stack-tag">MySQL</span>
+                  <span class="stack-tag">WebSockets</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Other Shipped Projects -->
+          <div class="other-projects-wrap reveal" id="other-projects-wrap">
+            <h3 class="subsection-label">
+              Additional Production, Freelance &amp; Automation Work
+            </h3>
+            <div class="compact-ledger">
+              <div class="compact-row" data-category="other">
+                <div>
+                  <div class="compact-name">Lakshmi Brand Masala</div>
+                  <span class="compact-type"
+                    >Freelance E-Commerce · React, Node, MySQL, Razorpay</span
+                  >
+                </div>
+                <p class="compact-desc">
+                  Full-stack e-commerce store with product catalogue, cart,
+                  checkout, order management, REST APIs, and Razorpay
+                  server-side payment verification before order status updates.
+                </p>
+                <div class="compact-links">
+                  <a
+                    href="https://www.lakshmibrandmasala.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link"
+                  >
+                    Live Site ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="compact-row" data-category="other">
+                <div>
+                  <div class="compact-name">KUN Capital</div>
+                  <span class="compact-type"
+                    >Automation · Python (Flask), REST APIs, PM2</span
+                  >
+                </div>
+                <p class="compact-desc">
+                  Automated resume intake and website contact form submission
+                  processing using Python (Flask) and PM2 process management,
+                  reducing repetitive manual handling.
+                </p>
+                <div class="compact-links">
+                  <a
+                    href="http://kuncapital.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link"
+                  >
+                    Live Site ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="compact-row" data-category="other">
+                <div>
+                  <div class="compact-name">Competency Portal</div>
+                  <span class="compact-type"
+                    >UI Modernization · Dark Mode &amp; Light Mode</span
+                  >
+                </div>
+                <p class="compact-desc">
+                  Modernized the application interface by implementing full Dark
+                  Mode and Light Mode support while maintaining layout
+                  consistency, contrast, and responsive usability.
+                </p>
+                <div class="compact-links">
+                  <span class="project-kind">Internal Portal</span>
+                </div>
+              </div>
+
+              <div class="compact-row" data-category="other">
+                <div>
+                  <div class="compact-name">SWTN &amp; TTSrinath</div>
+                  <span class="compact-type"
+                    >Business Websites · Responsive UI &amp; Cross-Browser</span
+                  >
+                </div>
+                <p class="compact-desc">
+                  Built and maintained responsive corporate websites with
+                  structured content sections, contact workflows, stakeholder
+                  refinements, and cross-browser QA checks.
+                </p>
+                <div class="compact-links">
+                  <a
+                    href="https://www.swtn.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link"
+                  >
+                    swtn.org ↗
+                  </a>
+                  <a
+                    href="https://www.ttsrinath.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link"
+                  >
+                    ttsrinath.com ↗
+                  </a>
+                </div>
               </div>
             </div>
-            <div class="edu-card">
-              <div class="edu-degree">Full Stack Development Certification</div>
-              <div class="edu-meta">
-                AIITE Academy, Chennai · Mar 2023 – Oct 2023
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Experience -->
+      <section class="section" id="experience">
+        <div class="container split-layout">
+          <div class="sticky-aside">
+            <span class="section-kicker">02 / Experience</span>
+            <h2 class="section-title">Work History</h2>
+            <p class="section-lead">
+              2 years and 9 months of full-time application development and
+              production support, preceded by end-to-end freelance delivery.
+            </p>
+            <div style="margin-top: 1.5rem">
+              <a
+                href="./Files/Yuvaganesh_Resume_.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                Full Resume (PDF) ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="experience-list">
+            <!-- Consortia 22 -->
+            <article class="exp-card reveal">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Associate Full Stack Developer</h3>
+                  <div class="exp-company">Consortia 22</div>
+                </div>
+                <div class="exp-meta">
+                  <strong>Dec 2023 – Aug 2026</strong>
+                  <span>Full-time · Chennai, Tamil Nadu</span>
+                </div>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>
+                  Maintained and enhanced <strong>6+ live production websites</strong>,
+                  handling React UI updates, issue investigation, bug fixes, and
+                  deployment support across multiple client projects.
+                </li>
+                <li>
+                  Contributed to <strong>Steer Auto</strong>, a car marketplace,
+                  by improving reusable responsive interfaces, vehicle browsing
+                  experiences, API-connected data presentation, and cross-device
+                  behavior.
+                </li>
+                <li>
+                  Developed and enhanced <strong>Steer App</strong>, an internal
+                  vehicle management system covering vehicle intake, repair
+                  workflows, operational updates, and sales-lifecycle visibility.
+                </li>
+                <li>
+                  Built and maintained <strong>e-learning features</strong> for
+                  course assignment, exam management, student progress tracking,
+                  and location-based login; investigated and resolved critical
+                  production defects.
+                </li>
+                <li>
+                  Worked on UI modernization for the
+                  <strong>Competency Portal</strong>, implementing Dark Mode and
+                  Light Mode support while maintaining consistent layouts and
+                  usability.
+                </li>
+                <li>
+                  Created and maintained responsive client websites, clarified
+                  requirements with stakeholders, prioritized fixes, and
+                  supported cross-browser quality checks and releases.
+                </li>
+                <li>
+                  Developed <strong>Python (Flask) automation</strong> for KUN
+                  Capital resume intake and contact forms, streamlining
+                  submission processing and reducing repetitive manual handling.
+                </li>
+              </ul>
+            </article>
+
+            <!-- Lakshmi Brand Masala -->
+            <article class="exp-card reveal">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Freelance Full Stack Developer</h3>
+                  <div class="exp-company">Lakshmi Brand Masala</div>
+                </div>
+                <div class="exp-meta">
+                  <strong>Jul 2023 – Oct 2023</strong>
+                  <span>Freelance · Remote</span>
+                </div>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>
+                  Delivered a full-stack e-commerce website using
+                  <strong>React.js, Node.js, Express.js, and MySQL</strong>,
+                  including product catalogue, cart, checkout, and
+                  order-management workflows.
+                </li>
+                <li>
+                  Built REST APIs and database operations for product, cart, and
+                  order data; developed a mobile-responsive storefront using
+                  Bootstrap 5 and Material UI.
+                </li>
+                <li>
+                  Integrated <strong>Razorpay</strong> for online checkout,
+                  including payment initiation and server-side payment
+                  verification before updating order status.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">03 / Technical Stack</span>
+              <h2 class="section-title">Core Engineering Capabilities</h2>
+              <p class="section-lead">
+                Technologies and workflows used daily in production web
+                applications, API integrations, and release maintenance.
+              </p>
+            </div>
+          </div>
+
+          <div class="skills-matrix reveal">
+            <div class="skill-cell">
+              <h3 class="skill-cat">Frontend</h3>
+              <div class="skill-items">
+                <span class="skill-chip">React.js</span>
+                <span class="skill-chip">JavaScript (ES6+)</span>
+                <span class="skill-chip">HTML5</span>
+                <span class="skill-chip">CSS3</span>
+                <span class="skill-chip">Material UI</span>
+                <span class="skill-chip">Bootstrap 5</span>
+                <span class="skill-chip">Responsive UI</span>
+                <span class="skill-chip">Reusable Components</span>
+              </div>
+            </div>
+
+            <div class="skill-cell">
+              <h3 class="skill-cat">React Development</h3>
+              <div class="skill-items">
+                <span class="skill-chip">Component-Based Architecture</span>
+                <span class="skill-chip">REST API Integration</span>
+                <span class="skill-chip">Form Workflows</span>
+                <span class="skill-chip">UI State Handling</span>
+                <span class="skill-chip">Cross-Browser Checks</span>
+              </div>
+            </div>
+
+            <div class="skill-cell">
+              <h3 class="skill-cat">Backend &amp; APIs</h3>
+              <div class="skill-items">
+                <span class="skill-chip">Node.js</span>
+                <span class="skill-chip">Express.js</span>
+                <span class="skill-chip">Python (Flask)</span>
+                <span class="skill-chip">REST APIs</span>
+              </div>
+            </div>
+
+            <div class="skill-cell">
+              <h3 class="skill-cat">Database</h3>
+              <div class="skill-items">
+                <span class="skill-chip">MySQL</span>
+                <span class="skill-chip">MongoDB</span>
+              </div>
+            </div>
+
+            <div class="skill-cell">
+              <h3 class="skill-cat">Tools &amp; Delivery</h3>
+              <div class="skill-items">
+                <span class="skill-chip">Git</span>
+                <span class="skill-chip">GitHub</span>
+                <span class="skill-chip">PM2</span>
+                <span class="skill-chip">Production Support</span>
+                <span class="skill-chip">Bug Investigation</span>
+                <span class="skill-chip">Deployment Support</span>
+              </div>
+            </div>
+
+            <div class="skill-cell">
+              <h3 class="skill-cat">AI Development Tools</h3>
+              <div class="skill-items">
+                <span class="skill-chip">Cursor AI</span>
+                <span class="skill-chip">Claude AI</span>
+                <span class="skill-chip">VS Code</span>
+                <span class="skill-chip">ChatGPT</span>
+                <span class="skill-chip">Gemini</span>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="reveal">
-          <div class="stats-grid">
-            <div class="stat-card">
-              <span class="stat-number">2.3+</span>
-              <span class="stat-label">Years Experience</span>
+      <!-- Education & Background -->
+      <section class="section" id="background">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">04 / Background</span>
+              <h2 class="section-title">Education, Training &amp; Additional</h2>
             </div>
-            <div class="stat-card">
-              <span class="stat-number">6+</span>
-              <span class="stat-label">Live Websites</span>
+          </div>
+
+          <div class="edu-grid">
+            <div class="info-panel reveal">
+              <h3 class="subsection-label">Education &amp; Training</h3>
+
+              <div class="edu-item">
+                <div class="edu-top">
+                  <div class="edu-title">Full Stack Development Certification</div>
+                  <div class="edu-date">Mar 2023 – Oct 2023</div>
+                </div>
+                <p class="edu-place">AIITE Academy, Chennai</p>
+              </div>
+
+              <div class="edu-item">
+                <div class="edu-top">
+                  <div class="edu-title">
+                    B.A. — Defence &amp; Strategic Studies
+                  </div>
+                  <div class="edu-date">Graduated Apr 2023 · CGPA: 7.2</div>
+                </div>
+                <p class="edu-place">Voorhees College, Vellore</p>
+              </div>
             </div>
-            <div class="stat-card">
-              <span class="stat-number">3</span>
-              <span class="stat-label">Featured Projects</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number">10+</span>
-              <span class="stat-label">Technologies</span>
+
+            <div class="info-panel reveal">
+              <h3 class="subsection-label">Languages &amp; Focus</h3>
+              <div class="kv-list">
+                <div>
+                  <div class="kv-label">Languages</div>
+                  <p class="kv-value">
+                    <strong>Tamil</strong> (Native) · <strong>English</strong>
+                    (Professional Working Proficiency)
+                  </p>
+                </div>
+                <div>
+                  <div class="kv-label">Interests</div>
+                  <p class="kv-value">
+                    Open-Source Contributions · UI/UX Design · Web Performance ·
+                    Freelance Projects
+                  </p>
+                </div>
+                <div>
+                  <div class="kv-label">Core Strengths</div>
+                  <p class="kv-value">
+                    Improving existing interfaces, investigating production
+                    defects, clarifying stakeholder requirements, and supporting
+                    dependable releases.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONTACT -->
-    <section
-      id="contact"
-      class="contact-section"
-      style="max-width: 100%; padding: 6rem 2rem"
-    >
-      <div style="max-width: 700px; margin: 0 auto">
-        <div class="section-label" style="justify-content: center">
-          06 / Contact
-        </div>
-        <h2 class="section-title reveal">Let's Build Something</h2>
-        <p class="contact-subtitle reveal">
-          Open to full-time roles, freelance projects, and collaborations. Let's
-          connect.
-        </p>
-        <div class="contact-cards reveal">
-          <a
-            href="mailto:yuvaganeshstark@gmail.com"
-            target="_blank"
-            class="contact-card"
-          >
-            <span class="contact-icon">✉</span>
-            <span
-              class="__cf_email__"
-              data-cfemail="fd84888b9c9a9c93988e958e899c8f96bd9a909c9491d39e9290"
-              >yuvaganeshstark@gmail.com</span
+      <!-- Contact -->
+      <section class="contact-section" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <span class="section-kicker">05 / Contact</span>
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-lead">
+              Available for full-time React Developer and Full Stack Developer
+              roles, as well as focused freelance web engineering engagements.
+            </p>
+            <div class="contact-actions">
+              <a
+                href="mailto:yuvaganeshstark@gmail.com"
+                class="btn btn-primary"
+              >
+                Email Me
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-copy-email
+              >
+                Copy Email Address
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-list reveal">
+            <div class="contact-row">
+              <span class="contact-key">Email</span>
+              <div style="display: flex; align-items: center; gap: 0.65rem">
+                <a
+                  href="mailto:yuvaganeshstark@gmail.com"
+                  class="contact-val"
+                >
+                  yuvaganeshstark@gmail.com
+                </a>
+                <button type="button" class="copy-pill" data-copy-email>
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <a href="tel:+917639328582" class="contact-row">
+              <span class="contact-key">Phone</span>
+              <span class="contact-val">+91 76393 28582</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/yuva-ganesh-k-b44946267/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-row"
             >
-          </a>
-          <a href="tel:+917639328582" class="contact-card">
-            <span class="contact-icon">📞</span>
-            +91 76393 28582
-          </a>
+              <span class="contact-key">LinkedIn</span>
+              <span class="contact-val">linkedin.com/in/yuva-ganesh-k ↗</span>
+            </a>
+
+            <a
+              href="https://github.com/YuvaGaneshK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-row"
+            >
+              <span class="contact-key">GitHub</span>
+              <span class="contact-val">github.com/YuvaGaneshK ↗</span>
+            </a>
+
+            <div class="contact-row">
+              <span class="contact-key">Location</span>
+              <span class="contact-val">Vellore, Tamil Nadu, India</span>
+            </div>
+          </div>
         </div>
-        <div class="contact-cards reveal">
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Yuvaganesh K · React &amp; Full Stack Developer</span>
+        <div class="footer-links">
+          <a href="#top">Back to top ↑</a>
           <a
-            href="https://www.linkedin.com/in/yuva-ganesh-k-b44946267/"
-            class="contact-card"
+            href="./Files/Yuvaganesh_Resume_.pdf"
             target="_blank"
+            rel="noopener noreferrer"
+            >Resume</a
           >
-            <span class="contact-icon">in</span>
-            LinkedIn
-          </a>
           <a
             href="https://github.com/YuvaGaneshK"
             target="_blank"
-            class="contact-card"
+            rel="noopener noreferrer"
+            >GitHub</a
           >
-            <span class="contact-icon">{ }</span>
-            GitHub
-          </a>
-        </div>
-        <div class="reveal">
-          📍 Vellore, Tamil Nadu — Open to remote &amp; on-site based roles
         </div>
       </div>
-    </section>
-
-    <footer>
-      <p>
-        Designed &amp; built with ♥ · Yuvaganesh K © 2025 · Full Stack Developer
-      </p>
     </footer>
 
-    <script>
-      // Theme toggle
-      const themeToggle = document.getElementById("themeToggle");
-      const toggleIcon = document.getElementById("toggleIcon");
-      const savedTheme = localStorage.getItem("theme");
-      // Default to LIGHT theme unless user explicitly chose dark before.
-      const theme = savedTheme === "dark" ? "dark" : "light";
-      const isLight = theme === "light";
-      if (isLight) {
-        document.body.classList.add("light");
-        toggleIcon.textContent = "☀️";
-      } else {
-        document.body.classList.remove("light");
-        toggleIcon.textContent = "🌙";
-      }
-      themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("light");
-        const isLight = document.body.classList.contains("light");
-        toggleIcon.textContent = isLight ? "☀️" : "🌙";
-        localStorage.setItem("theme", isLight ? "light" : "dark");
-      });
-
-      // Mobile navigation menu
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-      const navLinks = document.querySelector(".nav-links");
-      mobileMenuBtn.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("mobile-open");
-        mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        mobileMenuBtn.textContent = isOpen ? "✕" : "☰";
-      });
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("mobile-open");
-          mobileMenuBtn.setAttribute("aria-expanded", "false");
-          mobileMenuBtn.textContent = "☰";
-        });
-      });
-
-      // --- Deterrents only (not real security; easy to bypass) ---
-      document.addEventListener("contextmenu", (e) => e.preventDefault());
-      document.addEventListener("dragstart", (e) => {
-        if (e.target && e.target.tagName === "IMG") e.preventDefault();
-      });
-      document.addEventListener("selectstart", (e) => {
-        if (e.target && e.target.tagName === "IMG") e.preventDefault();
-      });
-      document.addEventListener(
-        "keydown",
-        (e) => {
-          const k = e.key;
-          const upper = k.length === 1 ? k.toUpperCase() : k;
-          if (upper === "F12") {
-            e.preventDefault();
-            return;
-          }
-          if (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(upper)) {
-            e.preventDefault();
-            return;
-          }
-          if (e.ctrlKey && !e.shiftKey && k.toLowerCase() === "u") {
-            e.preventDefault();
-            return;
-          }
-          if (e.ctrlKey && !e.shiftKey && k.toLowerCase() === "s") {
-            e.preventDefault();
-            return;
-          }
-          if (e.metaKey && e.altKey && k.toLowerCase() === "i") {
-            e.preventDefault();
-            return;
-          }
-        },
-        true
-      );
-
-      // Scroll reveal
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setTimeout(() => {
-                entry.target.classList.add("visible");
-              }, 100);
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      document
-        .querySelectorAll(".reveal, .timeline-item")
-        .forEach((el) => observer.observe(el));
-
-      // Project filter
-      document.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document
-            .querySelectorAll(".filter-btn")
-            .forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const filter = btn.dataset.filter;
-          document.querySelectorAll(".project-card").forEach((card) => {
-            if (filter === "all" || card.dataset.category === filter) {
-              card.classList.remove("hidden");
-            } else {
-              card.classList.add("hidden");
-            }
-          });
-        });
-      });
-
-      // Stagger reveal within grids
-      document
-        .querySelectorAll(
-          ".skills-grid .skill-card, .projects-grid .project-card"
-        )
-        .forEach((el, i) => {
-          el.style.transitionDelay = i * 0.08 + "s";
-        });
-    </script>
+    <script src="./script.js"></script>
   </body>
 </html>
